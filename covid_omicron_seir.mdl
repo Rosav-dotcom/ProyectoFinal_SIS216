@@ -1,0 +1,316 @@
+{UTF-8}
+Susceptibles=
+	INTEG (
+	-Contagios-Vacunacion efectiva,
+		4.02681e+06)
+	~	Personas
+	~	Personas que pueden contagiarse de Omicron.
+	|
+
+Expuestos=
+	INTEG (
+	Contagios-Inicio infecciosidad,
+		45750)
+	~	Personas
+	~	Contagiados en periodo de latencia.
+	|
+
+Infectados=
+	INTEG (
+	Inicio infecciosidad-Recuperaciones,
+		45750)
+	~	Personas
+	~	Contagiados que transmiten el virus.
+	|
+
+Recuperados=
+	INTEG (
+	Recuperaciones+Vacunacion efectiva,
+		7.95884e+06)
+	~	Personas
+	~	Inmunes por infeccion o vacunacion.
+	|
+
+Casos reportados acumulados=
+	INTEG (
+	Casos reportados,
+		0)
+	~	Personas
+	~	Casos reportados acumulados desde el 20/12/2021.
+	|
+
+Contagios=
+	Tasa contacto efectiva*Susceptibles*Infectados/Poblacion total
+	~	Personas/Day
+	~		|
+
+Inicio infecciosidad=
+	Expuestos/Periodo latencia
+	~	Personas/Day
+	~		|
+
+Recuperaciones=
+	Infectados/Periodo infeccioso
+	~	Personas/Day
+	~		|
+
+Vacunacion efectiva=
+	Vacunas diarias*Eficacia vacuna
+	~	Personas/Day
+	~		|
+
+Casos reportados=
+	Fraccion reporte*Inicio infecciosidad+Casos fondo
+	~	Personas/Day
+	~		|
+
+Poblacion total=
+	Susceptibles+Expuestos+Infectados+Recuperados
+	~	Personas
+	~		|
+
+Tasa contacto efectiva=
+	Beta*(1-Reduccion por medidas)
+	~	1/Day
+	~		|
+
+Reduccion por medidas=
+	Intensidad barbijo*Activacion barbijo+Intensidad cuarentena*Activacion cuarentena
+	~	Dmnl
+	~	Fraccion en que bajan los contactos por las medidas.
+	|
+
+Activacion barbijo=
+	WITH LOOKUP (
+	Time/Unidad tiempo,
+		([(0,0)-(105,1)],(0,0),(6.9,0),(7,1),(105,1) ))
+	~	Dmnl
+	~	Vale 1 desde el dia 7 (27/12/2021).
+	|
+
+Activacion cuarentena=
+	WITH LOOKUP (
+	Time/Unidad tiempo,
+		([(0,0)-(105,1)],(0,0),(13.9,0),(14,1),(27.9,1),(28,0),(105,0) ))
+	~	Dmnl
+	~	Vale 1 entre los dias 14 y 28 (03/01 al 16/01/2022).
+	|
+
+Fallecidos estimados=
+	Casos reportados acumulados*Letalidad observada
+	~	Personas
+	~		|
+
+Beta=
+	2.1074
+	~	1/Day
+	~	Tasa de contacto calibrada.
+	|
+
+Periodo latencia=
+	4
+	~	Day
+	~		|
+
+Periodo infeccioso=
+	3
+	~	Day
+	~		|
+
+Vacunas diarias=33200
+	~	Personas/Day
+	~	Base 16600. Escenarios E1 y E4: 33200.
+	|
+
+Eficacia vacuna=
+	0.3
+	~	Dmnl
+	~		|
+
+Intensidad barbijo=0.2
+	~	Dmnl
+	~	Base 0. Escenarios E2 y E4: 0.2.
+	|
+
+Intensidad cuarentena=0
+	~	Dmnl
+	~	Base 0. Escenario E3: 0.5.
+	|
+
+Fraccion reporte=
+	0.1
+	~	Dmnl
+	~		|
+
+Casos fondo=
+	210.4
+	~	Personas/Day
+	~		|
+
+Letalidad observada=
+	0.00727
+	~	Dmnl
+	~		|
+
+Unidad tiempo=
+	1
+	~	Day
+	~	Convierte Time a numero sin unidades para las tablas.
+	|
+
+Casos reales acumulados=
+	WITH LOOKUP (
+	Time/Unidad tiempo,
+		([(0,0)-(105,400000)],(0,0),(7,11855),(14,46284),(21,112419),(28,184323),(35,239930\
+		),(42,287533),(49,307002),(56,318635),(63,324764),(70,328476),(77,330351),(84,332742\
+		),(91,334950),(98,336620),(105,337750) ))
+	~	Personas
+	~	Datos reales JHU CSSE, casos acumulados desde el 20/12/2021.
+	|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 105
+	~	Day
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Day
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  =
+        TIME STEP
+	~	Day [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.25
+	~	Day [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Modelo SEIR
+$192-192-192,0,Arial|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+10,1,Susceptibles,304,433,60,30,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Expuestos,304,133,60,30,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Infectados,844,133,60,30,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,Recuperados,844,433,60,30,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,5,7,2,4,0,0,22,0,0,0,-1--1--1,,1|(304,219)|
+1,6,7,1,100,0,0,22,0,0,0,-1--1--1,,1|(304,347)|
+11,7,0,304,283,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,8,Contagios,244,283,50,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,9,11,3,4,0,0,22,0,0,0,-1--1--1,,1|(682,133)|
+1,10,11,2,100,0,0,22,0,0,0,-1--1--1,,1|(466,133)|
+11,11,0,574,133,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,12,Inicio infecciosidad,574,152,50,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,13,15,4,4,0,0,22,0,0,0,-1--1--1,,1|(844,347)|
+1,14,15,3,100,0,0,22,0,0,0,-1--1--1,,1|(844,219)|
+11,15,0,844,283,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,16,Recuperaciones,909,283,50,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,17,19,4,4,0,0,22,0,0,0,-1--1--1,,1|(682,433)|
+1,18,19,1,100,0,0,22,0,0,0,-1--1--1,,1|(466,433)|
+11,19,0,574,433,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,20,Vacunacion efectiva,574,452,50,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,21,Beta,144,143,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,22,Tasa contacto efectiva,164,213,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,23,Reduccion por medidas,154,363,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,24,Intensidad barbijo,75,484,35,25,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,25,Activacion barbijo,214,513,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,26,Intensidad cuarentena,124,563,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,27,Activacion cuarentena,224,603,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,28,Time,344,553,26,11,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,29,Unidad tiempo,384,613,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,30,Poblacion total,504,283,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,31,Periodo latencia,574,53,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,32,Periodo infeccioso,984,243,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,33,Vacunas diarias,504,523,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,34,Eficacia vacuna,654,523,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,35,Casos reportados acumulados,1264,213,60,30,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,36,48,1044,213,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,37,39,35,4,0,0,22,0,0,0,-1--1--1,,1|(1172,213)|
+1,38,39,36,100,0,0,22,0,0,0,-1--1--1,,1|(1091,213)|
+11,39,0,1134,213,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,40,Casos reportados,1134,232,50,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,41,Fraccion reporte,1084,293,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,42,Casos fondo,1194,293,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,43,Letalidad observada,1164,383,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,44,Fallecidos estimados,1284,343,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,45,Casos reales acumulados,1264,473,45,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,46,Time,1264,543,26,11,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,47,1,8,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,48,3,8,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,49,30,8,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,50,22,8,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,51,21,22,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,52,23,22,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,53,24,23,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,54,25,23,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,55,26,23,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,56,27,23,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,57,1,30,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,58,2,30,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,59,3,30,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,60,4,30,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,61,2,12,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,62,31,12,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,63,3,16,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,64,32,16,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,65,33,20,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,66,34,20,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,67,12,40,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,68,41,40,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,69,42,40,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,70,35,44,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,71,43,44,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,72,29,25,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,73,29,27,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,74,29,45,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,75,28,25,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,76,28,27,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+1,77,46,45,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+1:E4_combinada.vdfx
+1:E3_cuarentena.vdfx
+1:E2_barbijo.vdfx
+1:E1_vacunacion.vdfx
+1:E0_base.vdfx
+4:Time
+5:Casos reportados acumulados
+9:E4_combinada
+19:100,0
+24:0
+25:105
+26:105
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
