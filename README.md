@@ -7,7 +7,7 @@ Universidad Católica Boliviana “San Pablo” · La Paz, diciembre de 2026
 
 | Integrantes | Docente |
 |---|---|
-| Dayana Gretel Rojas Valencia · Luis Daniel Rojas Caceres · Frederick Aguirre · Aylen Adriana Claros Marquez | Bryan Carlos Camargo Pacheco |
+| Dayana Gretel Rojas Valencia · Luis Daniel Rojas Caceres · Frederick Aguirre · Aylen Adriana Claros Marquez · Brandon Oscar Gutierrez Paz | Bryan Carlos Camargo Pacheco |
 
 > **Pregunta del proyecto:** ¿qué política habría reducido más los efectos de la ola Ómicron en Bolivia: acelerar la vacunación, usar barbijo y limitar aforos, una cuarentena corta o combinar medidas?
 
