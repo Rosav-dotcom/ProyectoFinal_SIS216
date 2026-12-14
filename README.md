@@ -97,7 +97,11 @@ dR/dt =  I/D + v
 | `Informe_Simulacion_COVID_Omicron_Bolivia.docx` | Informe editable |
 | `Modelo SEIR de la ola Ómicron en Bolivia.pptx` | Presentación de la defensa |
 | `imagenes/` | Figuras usadas en este README |
-| 🎥 Video de la defensa | [enlace al video] |
+| `video/Video_defensa.mp4` | Video de la defensa (5 min) |
+
+## 🎥 Video de la defensa
+
+▶️ [Ver el video de la defensa](video/Video_defensa.mp4)
 
 ## Cómo ejecutar el modelo
 
